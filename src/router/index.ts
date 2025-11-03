@@ -11,6 +11,10 @@ const routes: Array<RouteRecordRaw> = [
     component: () => import('@/views/PickProfileGroup.vue'),
   },
   {
+    path: '/pickProfileGroup/:id',
+    component: () => import('@/views/PickProfileGroupDetail.vue'),
+  },
+  {
     path: '/',
     redirect: '/login'
   }

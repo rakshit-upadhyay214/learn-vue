@@ -8,13 +8,14 @@
 
     <ion-content class="ion-padding">
       <ion-list>
-        <ion-card v-for="profile in profiles" :key="profile.id">
+        <ion-card v-for="profile in profiles" :key="profile.pickProfileGroupId" @click="router.push(`/pickProfileGroup/${profile.pickProfileGroupId}`)">
           <ion-card-header>
-            <ion-card-title>{{ profile.groupName }}</ion-card-title>
-            <ion-card-subtitle>{{ profile.groupEnumTypeId }}</ion-card-subtitle>
+            <ion-card-title>{{ profile.pickProfileGroupId }}</ion-card-title>
+            <ion-card-subtitle>{{ profile.groupName }}</ion-card-subtitle>
           </ion-card-header>
 
           <ion-card-content>
+            {{ profile.facilityId }} - {{ profile.groupTypeEnumId }} <br/>
             {{ profile.createdByUserLogin }} - {{ profile.createdDate }}
           </ion-card-content>
         </ion-card>
@@ -25,12 +26,14 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { useApi } from '@/composables/useApi'
 import { useUserStore } from '@/store/userStore'
 import { IonPage, IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent} from '@ionic/vue'
 const userStore = useUserStore()
 const { post } = useApi()
 const profiles = ref([])
+const router = useRouter();
 
 const inputFields = {
       "fieldList": ["pickProfileGroupId", "groupName", "groupTypeEnumId", "facilityId", "createdByUserLogin", "createdDate"],
